@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ATC" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/atc_bg</item>
+        <item name="android:statusBarColor">@color/atc_bg</item>
+        <item name="android:navigationBarColor">@color/atc_bg</item>
+    </style>
+    <style name="Theme.ATC.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/atc_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.ATC</item>
+    </style>
+</resources>
