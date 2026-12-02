@@ -1,5 +1,1 @@
-[
-  {"icao":"KJFK","iata":"JFK","name":"John F. Kennedy Intl","city":"New York","country":"United States","lat":40.6398,"lon":-73.7789,"feeds":[{"label":"Tower","mount":"kjfk_twr"},{"label":"Ground","mount":"kjfk_gnd"},{"label":"ATIS","mount":"kjfk_atis"}]},
-  {"icao":"KLAX","iata":"LAX","name":"Los Angeles Intl","city":"Los Angeles","country":"United States","lat":33.9425,"lon":-118.4081,"feeds":[{"label":"Tower","mount":"klax_twr"},{"label":"Ground","mount":"klax_gnd"}]},
-  {"icao":"KEWR","iata":"EWR","name":"Newark Liberty Intl","city":"Newark","country":"United States","lat":40.6925,"lon":-74.1687,"feeds":[{"label":"Departure","mount":"kewr_dep2"}]}
-]
+[]
