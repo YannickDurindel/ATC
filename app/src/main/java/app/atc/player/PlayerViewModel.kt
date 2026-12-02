@@ -111,6 +111,28 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         repo.save(FeedRepository.CUSTOM, _custom.value)
     }
 
+    /** One entry per line: a full URL, or a bare mount name like kjfk_twr. Optional "Name | value". */
+    fun importCustom(text: String): Int {
+        val added = text.lines().map { it.trim() }.filter { it.isNotEmpty() }.mapNotNull { line ->
+            val (name, value) = if ("|" in line) line.substringBefore("|").trim() to line.substringAfter("|").trim() else "" to line
+            val url = when {
+                value.startsWith("http://") || value.startsWith("https://") -> value
+                Regex("[A-Za-z0-9_\\-]{3,40}").matches(value) -> app.atc.player.data.Catalog.DEFAULT_BASE + value.lowercase()
+                else -> return@mapNotNull null
+            }
+            val title = name.ifBlank {
+                if (value == url) url.substringAfterLast('/').substringBefore('?').uppercase().replace('_', ' ')
+                else value.uppercase().replace('_', ' ')
+            }
+            Station(url, title.ifBlank { "Custom stream" }, "Custom stream")
+        }
+        if (added.isNotEmpty()) {
+            _custom.update { old -> old.filter { o -> added.none { it.url == o.url } } + added }
+            repo.save(FeedRepository.CUSTOM, _custom.value)
+        }
+        return added.size
+    }
+
     fun removeCustom(s: Station) {
         _custom.update { it.filter { c -> c.url != s.url } }
         repo.save(FeedRepository.CUSTOM, _custom.value)

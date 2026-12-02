@@ -214,7 +214,7 @@ private fun MoreScreen(vm: PlayerViewModel) {
             FilledTonalButton(
                 { adding = true }, Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(containerColor = Palette.SurfaceHi),
-            ) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text("Add stream URL") }
+            ) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text("Add streams") }
         }
         item { SectionLabel("History") }
         item {
@@ -229,24 +229,28 @@ private fun MoreScreen(vm: PlayerViewModel) {
             )
         }
     }
-    if (adding) AddStreamDialog({ adding = false }) { t, u -> vm.addCustom(t, u); adding = false }
+    if (adding) AddStreamDialog({ adding = false }, vm::importCustom)
 }
 
 @Composable
-private fun AddStreamDialog(onDismiss: () -> Unit, onAdd: (String, String) -> Unit) {
-    var title by remember { mutableStateOf("") }
-    var url by remember { mutableStateOf("") }
-    val valid = url.trim().startsWith("http://") || url.trim().startsWith("https://")
+private fun AddStreamDialog(onDismiss: () -> Unit, onImport: (String) -> Int) {
+    var text by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<Int?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss, containerColor = Palette.Surface,
-        title = { Text("Add stream") },
+        title = { Text("Add streams") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(title, { title = it }, label = { Text("Name") }, singleLine = true)
-                OutlinedTextField(url, { url = it }, label = { Text("Stream URL (http/https)") }, singleLine = true, isError = url.isNotBlank() && !valid)
+                Text("One per line: a stream URL or a mount name like kjfk_twr. Optional name: JFK Tower | kjfk_twr", color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(text, { text = it; result = null }, modifier = Modifier.fillMaxWidth().heightIn(min = 140.dp), isError = result == 0)
+                if (result == 0) Text("Nothing recognised.", color = Palette.Danger, style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = { TextButton({ onAdd(title, url) }, enabled = valid) { Text("Add", color = if (valid) Palette.Amber else Palette.Muted) } },
+        confirmButton = {
+            TextButton({ val n = onImport(text); result = n; if (n > 0) onDismiss() }, enabled = text.isNotBlank()) {
+                Text("Add", color = if (text.isNotBlank()) Palette.Amber else Palette.Muted)
+            }
+        },
         dismissButton = { TextButton(onDismiss) { Text("Cancel", color = Palette.Muted) } },
     )
 }
