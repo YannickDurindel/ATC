@@ -56,6 +56,9 @@ then run `./gradlew assembleRelease`.
 
 ## Install on a phone
 
+A prebuilt, signed APK is in [`releases/ATC-1.0.0.apk`](releases/ATC-1.0.0.apk) (empty catalog, add your own streams).
+
+
 Copy the APK to the phone and open it. You will need to allow "Install unknown apps" for your file manager or browser. Requires Android 8.0+.
 
 ## License
